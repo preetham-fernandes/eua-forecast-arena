@@ -12,9 +12,18 @@ Conventions encoded here (see docs/conventions.md and docs/decisions.md):
 - Returns: r_t = 100 * ln(P_t / P_{t-1}).
 - Regressors enter the models only through their lag-1 return (LAG = 1).
 - Sample: 2019-01-02 (first return) to 2026-12-01 (common end date, set by the
-  Brent series, which is the series that ends earliest).
-- Default split: first 70% of returns for estimation, rest for evaluation,
-  n_estimation = int(n * ESTIMATION_SHARE) (floor).
+  Brent series, which is the series that ends earliest). The first return row is
+  lost to the lag, so the modelling dataset starts on 2019-01-03.
+- Default split: first 70% of the modelling rows for estimation, rest for
+  evaluation, n_estimation = int(n * ESTIMATION_SHARE) (floor).
+- Model-selection cutoff: model specifications (orders, regressors, windows) are
+  chosen using data up to MODEL_SELECTION_CUTOFF only. Changing the evaluation
+  window never changes them. Observations after the cutoff may be used for rolling
+  or expanding re-estimation, but never for retrospective model selection.
+- Evaluation window bounds enforced by the data layer: MIN_VALID_FORECASTS rows at
+  least, and at most the number of rows after MODEL_SELECTION_CUTOFF. Horizon-
+  specific validation (e.g. at least MIN_VALID_FORECASTS valid forecast-actual
+  pairs after convergence failures) belongs to the forecasting engine (Member 3).
 """
 
 from dataclasses import dataclass
@@ -58,12 +67,33 @@ RETURN_SCALE = 100.0  # returns are expressed in percent
 LAG = 1               # regressors enter models only as lag-1 returns
 
 # --------------------------------------------------------------------------- #
+# Data-quality rule: maximum staleness of a forward-filled regressor price
+# --------------------------------------------------------------------------- #
+# A regressor price may be carried forward for at most this many calendar days since
+# its last real observation. Exactly MAX_STALENESS_DAYS is allowed; more raises an error.
+MAX_STALENESS_DAYS = 7
+
+# --------------------------------------------------------------------------- #
 # Estimation / evaluation split (agreed by the group)
 # --------------------------------------------------------------------------- #
-# Default only: the application lets the user change the evaluation window, so
+# Default split rule. The application lets the user change the evaluation window, so
 # the processed file deliberately contains no split indicator.
-# n_estimation = int(n_returns * ESTIMATION_SHARE)
+# n_estimation = int(n_rows * ESTIMATION_SHARE), where n_rows is the number of rows of
+# the modelling dataset (after the lag row has been dropped).
 ESTIMATION_SHARE = 0.70
+
+# Last date of the default estimation window: model selection uses data up to and
+# including this date only. Fixed (not derived from ESTIMATION_SHARE) so that it does
+# not move if the evaluation window is changed or the data are extended.
+MODEL_SELECTION_CUTOFF = date(2024, 7, 15)
+
+# Minimum number of evaluation rows accepted by the data layer. This is the spec's
+# minimum number of daily out-of-sample forecasts. The forecasting engine must also
+# check the number of valid forecast-actual pairs at each horizon.
+MIN_VALID_FORECASTS = 250
+
+# The maximum evaluation size is NOT a constant: it is the number of dataset rows
+# after MODEL_SELECTION_CUTOFF, computed by forecastlab.data.max_evaluation_size().
 
 # --------------------------------------------------------------------------- #
 # Raw EUA file format (Investing.com export)
@@ -132,8 +162,10 @@ REGRESSORS: tuple[RegressorSpec, ...] = (
 
 REGRESSOR_KEYS: tuple[str, ...] = tuple(r.key for r in REGRESSORS)
 
-# TTF continuous futures show month-end contract-roll jumps. The raw series is
-# kept unaltered; a flag marks the last trading day of each month.
+# The TTF continuous series shows larger returns on the last observed trading day of
+# each month. The flag marks that day as a POTENTIAL contract-rollover indicator; it is
+# not a verified rollover flag. The raw series is kept unaltered, and the flag does not
+# correct the TTF return itself.
 ROLL_FLAG_KEY = "ttf"
 
 # --------------------------------------------------------------------------- #
@@ -143,7 +175,8 @@ DATE_COL = "date"
 EUA_RET_COL = "eua_ret"        # 100 * ln(P_t / P_{t-1}), percent
 EUA_RET_SQ_COL = "eua_ret_sq"  # squared return (percent^2), realised-variance proxy
 REGRESSOR_LAG_COLS: tuple[str, ...] = tuple(r.lag_col for r in REGRESSORS)
-TTF_MONTH_END_COL = f"{ROLL_FLAG_KEY}_month_end_lag{LAG}"  # 1 if lagged TTF day was a month-end
+# 1 if the lagged TTF observation date was the last observed trading day of its month
+TTF_MONTH_END_COL = f"{ROLL_FLAG_KEY}_month_end_lag{LAG}"
 
 MODEL_COLUMNS: tuple[str, ...] = (
     EUA_RET_COL,
@@ -156,9 +189,12 @@ MODEL_COLUMNS: tuple[str, ...] = (
 # Import-time sanity checks (fail early on inconsistent settings)
 # --------------------------------------------------------------------------- #
 assert BASE_PRICE_DATE < SAMPLE_START < SAMPLE_END, "sample dates out of order"
+assert SAMPLE_START < MODEL_SELECTION_CUTOFF < SAMPLE_END, "cutoff must lie inside the sample"
 assert DOWNLOAD_START <= BASE_PRICE_DATE, "downloads must start before the base price date"
 assert 0.0 < ESTIMATION_SHARE < 1.0, "ESTIMATION_SHARE must be strictly between 0 and 1"
 assert LAG >= 1, "regressors must be lagged by at least one day"
+assert MAX_STALENESS_DAYS >= 1, "MAX_STALENESS_DAYS must be at least 1"
+assert MIN_VALID_FORECASTS >= 1, "MIN_VALID_FORECASTS must be at least 1"
 assert len(set(REGRESSOR_KEYS)) == len(REGRESSOR_KEYS), "duplicate regressor keys"
 assert ROLL_FLAG_KEY in REGRESSOR_KEYS, "ROLL_FLAG_KEY must be a configured regressor"
 assert all(r.source in (SOURCE_FRED, SOURCE_YAHOO) for r in REGRESSORS), "unknown source"
