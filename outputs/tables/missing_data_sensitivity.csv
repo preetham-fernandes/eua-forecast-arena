@@ -1,0 +1,5 @@
+regressor,corr_forward_fill,corr_drop_filled,abs_difference,rows_dropped,rows_used
+brent,-0.0443,-0.0428,0.0016,44,1381
+vix,-0.0216,-0.0215,0.0001,44,1381
+ttf,-0.0621,-0.0634,0.0014,76,1349
+stoxx50,-0.0194,-0.017,0.0024,62,1363

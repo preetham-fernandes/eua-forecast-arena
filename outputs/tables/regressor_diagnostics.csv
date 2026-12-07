@@ -1,0 +1,5 @@
+regressor,n_rows,lagged_corr_with_eua_ret,vif
+brent_ret_lag1,1425,-0.0443,1.09
+vix_ret_lag1,1425,-0.0216,1.293
+ttf_ret_lag1,1425,-0.0621,1.019
+stoxx50_ret_lag1,1425,-0.0194,1.333

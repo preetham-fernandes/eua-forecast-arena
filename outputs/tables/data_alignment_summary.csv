@@ -1,0 +1,5 @@
+regressor,return_dates,observed_on_date,missing_observations_filled,pct_of_return_dates,longest_filled_run,zero_return_days
+brent,2037,2008,29,1.42,2,41
+vix,2037,2015,22,1.08,1,31
+ttf,2037,1984,53,2.6,1,58
+stoxx50,2037,1991,46,2.26,2,46

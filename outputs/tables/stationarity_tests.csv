@@ -1,0 +1,7 @@
+series,adf_statistic,p_value,selected_lags,n_obs_used,critical_value_5pct,regression,autolag,conclusion
+eua_ret,-16.394,0.0,5,1419,-2.864,c,AIC,reject unit root at 5%
+eua_ret_sq,-8.092,0.0,12,1412,-2.864,c,AIC,reject unit root at 5%
+brent_ret_lag1,-6.883,0.0,24,1400,-2.864,c,AIC,reject unit root at 5%
+vix_ret_lag1,-13.069,0.0,8,1416,-2.864,c,AIC,reject unit root at 5%
+ttf_ret_lag1,-18.022,0.0,3,1421,-2.864,c,AIC,reject unit root at 5%
+stoxx50_ret_lag1,-9.018,0.0,23,1401,-2.864,c,AIC,reject unit root at 5%

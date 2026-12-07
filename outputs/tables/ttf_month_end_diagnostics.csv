@@ -1,0 +1,3 @@
+group,n_rows,mean_abs_ret_pct,median_abs_ret_pct,std_ret_pct,max_abs_ret_pct
+flagged,66,5.572,3.449,7.97,31.678
+unflagged,1359,3.864,2.746,5.623,41.278
