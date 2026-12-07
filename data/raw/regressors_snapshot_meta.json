@@ -1,0 +1,55 @@
+{
+  "download_date_utc": "2026-12-07T10:04:30+00:00",
+  "download_window": {
+    "start": "2018-12-01",
+    "end_inclusive": "2026-12-01"
+  },
+  "yahoo_settings": {
+    "auto_adjust": false,
+    "price_field": "Close"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "yfinance": "1.8.0"
+  },
+  "series": {
+    "brent": {
+      "label": "Brent crude oil",
+      "source": "fred",
+      "identifier": "DCOILBRENTEU",
+      "description": "Brent crude oil spot price, Europe (EIA via FRED), daily.",
+      "first_observation": "2018-12-03",
+      "last_observation": "2026-12-01",
+      "n_observations": 2025
+    },
+    "vix": {
+      "label": "VIX",
+      "source": "fred",
+      "identifier": "VIXCLS",
+      "description": "CBOE Volatility Index, daily close (FRED).",
+      "first_observation": "2018-12-03",
+      "last_observation": "2026-12-01",
+      "n_observations": 2043
+    },
+    "ttf": {
+      "label": "TTF natural gas",
+      "source": "yahoo",
+      "identifier": "TTF=F",
+      "description": "Dutch TTF natural gas futures, Yahoo Finance continuous series.",
+      "first_observation": "2018-12-03",
+      "last_observation": "2026-12-01",
+      "n_observations": 2011
+    },
+    "stoxx50": {
+      "label": "Euro STOXX 50",
+      "source": "yahoo",
+      "identifier": "^STOXX50E",
+      "description": "Euro STOXX 50 index level, Yahoo Finance, daily close.",
+      "first_observation": "2018-12-03",
+      "last_observation": "2026-12-01",
+      "n_observations": 2008
+    }
+  }
+}
