@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local config
+.env
+*.key
+secrets.toml
+.streamlit/secrets.toml
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Large files (video goes to Drive, not the repo or ZIP)
+*.mp4
+*.mov
+*.zip
+
+# Cached downloads and temporary data
+data/cache/
+*.parquet
+*.tmp
+
+# Keep .gitkeep placeholders tracked
+!.gitkeep
