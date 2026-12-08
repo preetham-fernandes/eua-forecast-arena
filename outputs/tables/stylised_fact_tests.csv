@@ -1,0 +1,9 @@
+test,series,lags,statistic,p_value,conclusion
+Ljung-Box,eua_ret,5,21.5751,0.0006,reject H0 at 5%
+Ljung-Box,eua_ret,10,26.7804,0.0028,reject H0 at 5%
+Ljung-Box,eua_ret,20,45.5572,0.0009,reject H0 at 5%
+Ljung-Box,eua_ret_sq,5,145.2994,0.0,reject H0 at 5%
+Ljung-Box,eua_ret_sq,10,182.8731,0.0,reject H0 at 5%
+Ljung-Box,eua_ret_sq,20,208.3689,0.0,reject H0 at 5%
+ARCH-LM,eua_ret (demeaned),5,97.9369,0.0,reject H0 at 5%
+ARCH-LM,eua_ret (demeaned),10,106.4296,0.0,reject H0 at 5%

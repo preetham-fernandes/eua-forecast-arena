@@ -73,7 +73,7 @@ Window: 2018-12-01 to 2026-12-01. Created only by `python -m forecastlab.data --
 - Price units are listed in section 1. Because the dataset uses log returns, units do not affect
   the results. Yahoo Finance does not publish formal series documentation, so the TTF and Euro
   STOXX 50 unit and currency statements come from its quote pages and were not independently verified.
-  
+
 ## 4. Snapshot metadata
 
 File: `data/raw/regressors_snapshot_meta.json`. Validated against the snapshot every time it
@@ -91,5 +91,13 @@ is loaded.
 
 | Path | Content |
 |---|---|
-| `notebooks/01_data_source_checks.ipynb` | Source, coverage, timing and compatibility checks (exploratory; superseded by the production code where they differ). |
-| `outputs/figures`, `outputs/tables` | Figures and tables for the report (exploratory data analysis, to follow). |
+| `notebooks/01_data_source_checks.ipynb` | Source, coverage and timing checks (preliminary), then the final reconciliation, alignment, sensitivity, ADF, correlation, VIF and `Change %` checks. The final sections supersede earlier numerical results. |
+| `notebooks/02_exploratory_data_analysis.ipynb` | Descriptive statistics, stylised-fact tests and figures (estimation window for statistics). |
+| `outputs/tables/data_alignment_summary.csv` | Missing observations, filled days, percentages and longest runs per regressor. |
+| `outputs/tables/missing_data_sensitivity.csv` | Lag-1 correlations with forward-fill versus dropping filled observations. |
+| `outputs/tables/regressor_diagnostics.csv` | Lagged correlations with `eua_ret` and VIF. |
+| `outputs/tables/stationarity_tests.csv` | ADF statistic, p-value, selected lags and conclusion. |
+| `outputs/tables/ttf_month_end_diagnostics.csv` | Flagged versus unflagged lagged TTF returns. |
+| `outputs/tables/descriptive_statistics.csv` | Mean, standard deviation, range, skewness, excess kurtosis and Jarque-Bera. |
+| `outputs/tables/stylised_fact_tests.csv` | Ljung-Box and ARCH-LM results. |
+| `outputs/figures/fig01_eua_price.png` to `fig06_acf_squared_returns.png` | Price, returns, rolling volatility, return distribution with QQ plot, ACF/PACF of returns, ACF of squared returns. |

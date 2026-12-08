@@ -166,3 +166,47 @@ cause was not established.
   contract definition was not independently verified.
 - Data redistribution: the raw files are included under the assignment's allowance for
   CSVs with documented source and download date; provider terms were not checked.
+
+## 12. Exploratory findings (estimation window, 1,425 rows, 2019-01-03 to 2024-07-15)
+
+Statistics and tests use the estimation window only. Plots show the full sample with the
+model-selection cutoff marked. Source: `notebooks/02_exploratory_data_analysis.ipynb`
+(tables and figures in `outputs/`).
+
+- Fat tails: `eua_ret` has mean 0.069% and standard deviation 2.82% per day, skewness -0.40 and
+  excess kurtosis 4.09. The Jarque-Bera statistic is 1,032.7 (p < 0.001), so normality is
+  rejected. All four lagged regressors also reject normality.
+- Brent outliers: `brent_ret_lag1` has range -64.37% to +41.20%, skewness -3.12 and excess
+  kurtosis 86.7. These extremes are consistent with the April 2020 oil-price collapse and
+  rebound. The data are not altered; how to treat them (for example robust standard errors,
+  or a check without those days) is Member 2's decision.
+- Return autocorrelation: Ljung-Box rejects no autocorrelation in `eua_ret` at 5, 10 and 20 lags
+  (p = 0.0006, 0.0028, 0.0009). The dependence is small: the largest autocorrelation is 0.068
+  (lag 2), and only lags 1, 2, 5 and 13 lie outside the approximate +/-0.052 band. The plots show
+  no clear ARIMA order, so orders must be chosen by Member 2 using the estimation window only.
+- Volatility clustering: squared returns are strongly autocorrelated (Ljung-Box statistics 145.3,
+  182.9, 208.4 at 5, 10, 20 lags, all p < 0.0001) and ARCH-LM rejects at 5 and 10 lags
+  (97.9 and 106.4, p < 0.0001). The squared-return autocorrelation is 0.174 at lag 1 and is
+  outside the band at lags 1-7 and 9, with isolated exceedances at 13 and 19. Persistence is
+  therefore moderate, around two weeks. The ACF band assumes independent data, so with heavy
+  tails the later exceedances should not be over-interpreted.
+- Stationarity: the ADF test rejects a unit root at 5% for `eua_ret`, `eua_ret_sq` and the four
+  lagged regressors (AIC lag selection). The result is unchanged under BIC and fixed lags of 5, 10
+  and 20.
+- Regressors: lagged correlations with `eua_ret` are small and negative (Brent -0.0443, VIX
+  -0.0216, TTF -0.0621, Euro STOXX 50 -0.0194). Variance inflation factors range from 1.02 to 1.33.
+  Limitation: heavy tails weaken the ARCH-LM and Ljung-Box tests, so Member 2 must repeat them on
+  model residuals.
+
+### Lag conventions used in the exploratory analysis
+
+| Analysis | Lags | Applied to |
+|---|---|---|
+| ACF and PACF plots | 20 | `eua_ret` |
+| ACF plot of squared returns | 40 | `eua_ret_sq` |
+| ADF test | AIC selection; robustness with BIC and fixed 5, 10, 20 | all modelled series |
+| Ljung-Box | 5, 10, 20 | `eua_ret`, `eua_ret_sq` |
+| ARCH-LM | 5, 10 | demeaned `eua_ret` |
+| Rolling volatility plot | 20 (trailing) | `eua_ret` |
+
+All lags were fixed before the tests were run, and all results are reported.

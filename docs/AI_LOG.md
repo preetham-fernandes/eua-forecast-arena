@@ -51,8 +51,31 @@
 - **How we verified it:** The flagged-row count was confirmed by running the code (95). Units were checked against FRED series pages, Investing.com and Yahoo Finance pages. [fill in: the figures in conventions.md section 6 and 7 checked against the notebook outputs]
 - **Was it wrong or unsuitable? (Y/N):** N so far. The Yahoo STOXX currency label conflicted with other providers, so the dictionary records "index points" and notes the conflict.
 
+### Entry 5
+- **Member:** Preetham Fernandes
+- **Tool:** Perplexity AI
+- **Project area:** code
+- **Prompt (verbatim or short summary):** Asked for notebook cells that reconcile the final dataset with the pinned values and produce five report tables (alignment, sensitivity, correlations/VIF, ADF, TTF month-end), plus an ADF lag-length robustness check and a `Change %` cross-check.
+- **What the AI returned (one line):** Code cells using the production functions, with assertions against the pinned values.
+- **What we did with it:** modified. The `adfuller` unpacking was changed to `*_` after an error.
+- **How we verified it:** Assertions passed (2,036 / 1,425 / 611 rows, 95 flags). Correlations matched an independent audit recomputation. The `Change %` check gave a maximum difference of 0.005.
+- **Was it wrong or unsuitable? (Y/N):** Y. The code unpacked six return values from `adfuller`, which returns five when the lag length is fixed. This was found when the cell raised an error and fixed by accepting extra return values.
+
+### Entry 6
+- **Member:** Preetham Fernandes
+- **Tool:** Perplexity AI 
+- **Project area:** code, theory
+- **Prompt (verbatim or short summary):** Asked for exploratory analysis cells (descriptive statistics, Ljung-Box, ARCH-LM, six figures) and for a review of the justification for each lag count in a proposed lag table.
+- **What the AI returned (one line):** Code for the tables and figures and a row-by-row assessment of the lag table (one row removed, the ADF wording changed).
+- **What we did with it:** modified. The lag table was corrected and the ACF figures were checked with exact computed values.
+- **How we verified it:** Read each table and figure against the data and computed the exact ACF values and band exceedances in code.
+- **Was it wrong or unsuitable? (Y/N):** Y. The AI expected a slowly decaying ACF of squared returns and described the 2022 price peak as "about 88". The plots showed a moderate decay of about two weeks and a peak near 97, so the report text follows the figures.
+
+
 ## Candidate "AI was wrong" cases (fill honestly as they come up)
 - First version of the data layer (Entry 2): no staleness limit on forward-filled prices, no bounds on the evaluation window, and no check that the committed snapshot stayed reproducible. Found in the audit of the data layer; fixed in Entry 3, with a test for each fix.
+- `adfuller` unpacking error with fixed lags (Entry 5): found when the cell raised an error; fixed by accepting extra return values.
+- Expected slowly decaying ACF of squared returns and misstated the 2022 price peak (Entry 6): found by comparing the statement with the figures and computed ACF values; report text follows the data.
 
 ## Final declaration (to paste into the report appendix)
 We confirm that the design, the analysis and the conclusions in this project are our own work, that all numbers were produced by us with the code submitted, and that our use of AI tools is fully and accurately described above.
