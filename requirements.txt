@@ -63,3 +63,4 @@ wcwidth==0.9.6
 websockets==17.4
 wrapt==2.6.0.dev1
 yfinance==1.8.0
+arch==9.0.0
