@@ -1,0 +1,41 @@
+race,h,model,label,type,n,RMSE,RMSE_ratio_vs_zero_mean,MAE,MAE_ratio_vs_zero_mean,DM_RMSE_vs_zero_mean,DM_p_RMSE_vs_zero_mean,RMSE_var,RMSE_var_ratio_vs_rolling_var,QLIKE,QLIKE_ratio_vs_rolling_var,DM_QLIKE_vs_rolling_var,DM_p_QLIKE_vs_rolling_var
+mean,1,ols,OLS,model,611,1.72396,1.00407,1.3054,0.998495,0.725673,0.468318,,,,,,
+mean,1,arima,"ARIMA(2,0,0)",model,611,1.72416,1.00419,1.31363,1.0048,1.34077,0.180495,,,,,,
+mean,1,zero_mean,Random walk (zero return),benchmark,611,1.71697,1,1.30736,1,,,,,,,,
+mean,1,hist_mean,Historical mean,benchmark,611,1.71741,1.00026,1.30899,1.00124,0.186835,0.851852,,,,,,
+mean,2,ols,OLS,model,610,1.71869,1.00026,1.31031,1.00128,0.187878,0.851035,,,,,,
+mean,2,arima,"ARIMA(2,0,0)",model,610,1.72562,1.00429,1.31988,1.00859,1.63425,0.102722,,,,,,
+mean,2,zero_mean,Random walk (zero return),benchmark,610,1.71824,1,1.30864,1,,,,,,,,
+mean,2,hist_mean,Historical mean,benchmark,610,1.71869,1.00026,1.31031,1.00128,0.187878,0.851035,,,,,,
+mean,3,ols,OLS,model,609,1.71747,1.00015,1.30856,1.00114,0.108385,0.913726,,,,,,
+mean,3,arima,"ARIMA(2,0,0)",model,609,1.71729,1.00005,1.30857,1.00115,0.0336649,0.973155,,,,,,
+mean,3,zero_mean,Random walk (zero return),benchmark,609,1.71721,1,1.30707,1,,,,,,,,
+mean,3,hist_mean,Historical mean,benchmark,609,1.71747,1.00015,1.30856,1.00114,0.108385,0.913726,,,,,,
+mean,4,ols,OLS,model,608,1.71872,1.00012,1.30983,1.00106,0.085511,0.931883,,,,,,
+mean,4,arima,"ARIMA(2,0,0)",model,608,1.71869,1.0001,1.30969,1.00095,0.072221,0.94245,,,,,,
+mean,4,zero_mean,Random walk (zero return),benchmark,608,1.71851,1,1.30845,1,,,,,,,,
+mean,4,hist_mean,Historical mean,benchmark,608,1.71872,1.00012,1.30983,1.00106,0.085511,0.931883,,,,,,
+mean,5,ols,OLS,model,607,1.72011,1.00011,1.31162,1.00098,0.0800979,0.936186,,,,,,
+mean,5,arima,"ARIMA(2,0,0)",model,607,1.72006,1.00009,1.31157,1.00094,0.060393,0.951863,,,,,,
+mean,5,zero_mean,Random walk (zero return),benchmark,607,1.71992,1,1.31033,1,,,,,,,,
+mean,5,hist_mean,Historical mean,benchmark,607,1.72011,1.00011,1.31162,1.00098,0.0800979,0.936186,,,,,,
+variance,1,garch,"GARCH(1,1)-t",model,611,,,,,,,5.27638,1.01475,2.06145,0.983042,-0.745639,0.456173
+variance,1,hist_var,Historical variance,benchmark,611,,,,,,,6.71895,1.29218,2.37648,1.13327,3.35096,0.000855067
+variance,1,rolling_var,Rolling 20-day variance,benchmark,611,,,,,,,5.1997,1,2.09701,1,,
+variance,1,ewma_var,EWMA (0.94),benchmark,611,,,,,,,5.17189,0.994651,2.04213,0.973828,-2.14408,0.0324213
+variance,2,garch,"GARCH(1,1)-t",model,610,,,,,,,5.28317,1.01465,2.0668,0.977943,-0.740923,0.459026
+variance,2,hist_var,Historical variance,benchmark,610,,,,,,,6.7189,1.29039,2.37713,1.12478,2.72511,0.00661276
+variance,2,rolling_var,Rolling 20-day variance,benchmark,610,,,,,,,5.20688,1,2.11341,1,,
+variance,2,ewma_var,EWMA (0.94),benchmark,610,,,,,,,5.16808,0.992549,2.0441,0.967202,-1.85944,0.0634464
+variance,3,garch,"GARCH(1,1)-t",model,609,,,,,,,5.30777,1.01714,2.07609,0.987683,-0.484299,0.628348
+variance,3,hist_var,Historical variance,benchmark,609,,,,,,,6.72513,1.28875,2.3768,1.13074,3.07849,0.00217423
+variance,3,rolling_var,Rolling 20-day variance,benchmark,609,,,,,,,5.21835,1,2.10198,1,,
+variance,3,ewma_var,EWMA (0.94),benchmark,609,,,,,,,5.17607,0.991897,2.0526,0.976508,-2.13219,0.0333915
+variance,4,garch,"GARCH(1,1)-t",model,608,,,,,,,5.34347,1.01843,2.09142,0.990264,-0.415895,0.677634
+variance,4,hist_var,Historical variance,benchmark,608,,,,,,,6.72513,1.28177,2.37749,1.12571,3.05006,0.00238771
+variance,4,rolling_var,Rolling 20-day variance,benchmark,608,,,,,,,5.24675,1,2.11198,1,,
+variance,4,ewma_var,EWMA (0.94),benchmark,608,,,,,,,5.19882,0.990865,2.07115,0.980668,-2.07817,0.0381131
+variance,5,garch,"GARCH(1,1)-t",model,607,,,,,,,5.3413,1.01874,2.09323,0.997301,-0.111418,0.911322
+variance,5,hist_var,Historical variance,benchmark,607,,,,,,,6.72453,1.28256,2.37818,1.13307,3.26016,0.0011759
+variance,5,rolling_var,Rolling 20-day variance,benchmark,607,,,,,,,5.24304,1,2.09889,1,,
+variance,5,ewma_var,EWMA (0.94),benchmark,607,,,,,,,5.18561,0.989046,2.0658,0.984234,-1.35599,0.175606

@@ -1,0 +1,41 @@
+race,h,model,loss,n_december,mean_loss_december,mean_loss_other_months
+mean,1,ols,squared error,42,2.86744,2.97976
+mean,1,arima,squared error,42,2.59077,3.00092
+mean,1,zero_mean,squared error,42,2.61252,2.97275
+mean,1,hist_mean,squared error,42,2.58649,2.97631
+mean,2,ols,squared error,42,2.58644,2.98107
+mean,2,arima,squared error,42,2.58764,3.0066
+mean,2,zero_mean,squared error,42,2.61252,2.97749
+mean,2,hist_mean,squared error,42,2.58644,2.98107
+mean,3,ols,squared error,42,2.58655,2.97659
+mean,3,arima,squared error,42,2.58817,2.97581
+mean,3,zero_mean,squared error,42,2.61252,2.97371
+mean,3,hist_mean,squared error,42,2.58655,2.97659
+mean,4,ols,squared error,42,2.5868,2.98125
+mean,4,arima,squared error,42,2.5852,2.98125
+mean,4,zero_mean,squared error,42,2.61252,2.97858
+mean,4,hist_mean,squared error,42,2.5868,2.98125
+mean,5,ols,squared error,42,2.587,2.98641
+mean,5,arima,squared error,42,2.58637,2.98629
+mean,5,zero_mean,squared error,42,2.61252,2.9838
+mean,5,hist_mean,squared error,42,2.587,2.98641
+variance,1,garch,QLIKE,42,1.91913,2.07196
+variance,1,hist_var,QLIKE,42,2.33046,2.37988
+variance,1,rolling_var,QLIKE,42,2.03719,2.10143
+variance,1,ewma_var,QLIKE,42,1.95251,2.04875
+variance,2,garch,QLIKE,42,1.90736,2.07859
+variance,2,hist_var,QLIKE,42,2.33069,2.38056
+variance,2,rolling_var,QLIKE,42,2.00614,2.12135
+variance,2,ewma_var,QLIKE,42,1.91518,2.05363
+variance,3,garch,QLIKE,42,1.92983,2.08693
+variance,3,hist_var,QLIKE,42,2.33097,2.38019
+variance,3,rolling_var,QLIKE,42,2.07293,2.10414
+variance,3,ewma_var,QLIKE,42,1.97226,2.05856
+variance,4,garch,QLIKE,42,1.92647,2.10366
+variance,4,hist_var,QLIKE,42,2.33121,2.38092
+variance,4,rolling_var,QLIKE,42,2.02219,2.11865
+variance,4,ewma_var,QLIKE,42,1.94949,2.08018
+variance,5,garch,QLIKE,42,1.93642,2.10488
+variance,5,hist_var,QLIKE,42,2.33151,2.38165
+variance,5,rolling_var,QLIKE,42,2.04545,2.10287
+variance,5,ewma_var,QLIKE,42,1.96294,2.07345
