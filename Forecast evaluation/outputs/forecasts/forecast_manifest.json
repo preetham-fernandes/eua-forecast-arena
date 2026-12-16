@@ -1,0 +1,14 @@
+{
+  "provenance": "Member 3 distributed expanding forecasts; original evaluation branch",
+  "sha256": {
+    "data/raw/eua_yearly_futures.csv": "1a788dc23861ca3ce5a773fdeeb5cae9407e7de3710208a47ba11813d836f745",
+    "data/raw/regressors_snapshot.csv": "5763a70579e197effb9944f628800fad0b0c6278a9eabaee2b9e55a9e47d0802",
+    "data/raw/regressors_snapshot_meta.json": "075f48b72900ffd4ecf56062845267a0fbc68f1c8c72b1c1529c0e105e5a3dc9",
+    "src/forecastlab/config.py": "369395d74b1a1bc0d9de7c7fa90355d0922fcffc8524fa446dd5d9f00787e21d",
+    "src/forecastlab/data.py": "96417cd97577a1bfb8944ac9e906c00559ad35332fab45f737f2b18257117786",
+    "src/forecastlab/models.py": "5cee1a634be2cc33c2f3a8d8863f968276f4a215e7122ad0af0462ee9598a4a0",
+    "src/forecastlab/benchmarks.py": "fae135767d47d113c0816cc64b2a26797c1619f57c0e1d29448a082a3fee6301",
+    "Forecast evaluation/forecast_engine.py": "92ac9065c12f9379de00e1777d098b5816b890aa73febefd9e79f29b710031ce",
+    "Forecast evaluation/outputs/forecasts/forecasts_expanding.csv": "78f6ef3a8b579b18a3553131708573ac1d4ba10720470e0362b22207bed8ae65"
+  }
+}
