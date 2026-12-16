@@ -57,7 +57,12 @@ RACES = {
     "variance": ({**md.VARIANCE_MODELS, **bm.VARIANCE_BENCHMARKS}, cfg.EUA_RET_SQ_COL),
 }
 
-_DF: pd.DataFrame | None = None  # shared with worker processes (fork)
+_DF: pd.DataFrame | None = None  # initialised once in each worker (including Windows spawn)
+
+
+def _init_worker(df):
+    global _DF
+    _DF = df
 
 
 def _forecast_origin(args):
@@ -82,7 +87,13 @@ def _forecast_origin(args):
     return rows, failures
 
 
-def run(horizon: int = DEFAULT_HORIZON, processes: int | None = None) -> pd.DataFrame:
+def run(horizon: int = DEFAULT_HORIZON, processes: int | None = None,
+        output_path: Path | None = FORECAST_FILE) -> pd.DataFrame:
+    """Refit at every origin; output_path=None leaves the distributed cache untouched."""
+    if not isinstance(horizon, int) or isinstance(horizon, bool) or horizon < 1:
+        raise ValueError("horizon must be a positive integer")
+    if processes is not None and processes < 1:
+        raise ValueError("processes must be positive")
     global _DF
     df = load_data()
     n_eval = max_evaluation_size(df)               # longest admissible window
@@ -93,8 +104,12 @@ def run(horizon: int = DEFAULT_HORIZON, processes: int | None = None) -> pd.Data
           f"first origin {df.index[len(est) - 1].date()}, {len(origins)} origins, H = {horizon}")
 
     t0 = time.time()
-    with Pool(processes) as pool:
-        results = pool.map(_forecast_origin, [(i, horizon) for i in origins], chunksize=8)
+    tasks = [(i, horizon) for i in origins]
+    if processes == 1:
+        results = list(map(_forecast_origin, tasks))
+    else:
+        with Pool(processes, initializer=_init_worker, initargs=(df,)) as pool:
+            results = pool.map(_forecast_origin, tasks, chunksize=8)
     rows = [r for rs, _ in results for r in rs]
     failures = [f for _, fs in results for f in fs]
     print(f"Done in {time.time() - t0:.0f}s; convergence failures: "
@@ -102,9 +117,11 @@ def run(horizon: int = DEFAULT_HORIZON, processes: int | None = None) -> pd.Data
 
     out = pd.DataFrame(rows, columns=["origin", "target_date", "h", "race", "model",
                                       "forecast", "actual", "n_train"])
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out.to_csv(FORECAST_FILE, index=False, float_format="%.10g")
-    print(f"Saved {len(out):,} forecasts to {FORECAST_FILE.relative_to(ROOT)}")
+    if output_path is not None:
+        output_path = Path(output_path)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        out.to_csv(output_path, index=False, float_format="%.10g")
+        print(f"Saved {len(out):,} forecasts to {output_path}")
     return out
 
 
