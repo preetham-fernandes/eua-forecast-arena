@@ -110,3 +110,20 @@ def test_selection_ignores_post_cutoff_data(data):
     spec, _ = md.select_garch_spec(md.selection_sample(altered))
     assert order == md.ARIMA_ORDER == (2, 0, 0)
     assert spec == (md.GARCH_O, md.GARCH_DIST) == (0, "t")
+
+
+def test_selection_skips_candidates_that_fail_to_converge(data, monkeypatch):
+    """If one ARMA order (here ARMA(3,3)) fails to converge, selection must still work."""
+    df, _, _ = data
+    real_fit = md.fit_arima
+
+    def flaky_fit(train, order=md.ARIMA_ORDER):
+        if order == (3, 0, 3):
+            raise md.ModelFitError("simulated non-convergence")
+        return real_fit(train, order)
+
+    monkeypatch.setattr(md, "fit_arima", flaky_fit)
+    order, tab = md.select_arma_order(md.selection_sample(df))
+    assert order == (2, 0, 0)
+    failed = tab[~tab["converged"]]
+    assert list(zip(failed["p"], failed["q"])) == [(3, 3)]

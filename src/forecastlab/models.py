@@ -130,28 +130,48 @@ def selection_sample(df):
 
 
 def select_arma_order(train, max_order=ARMA_MAX_ORDER):
-    """Lowest BIC among ARMA(p, q) whose residuals pass Ljung-Box(SELECTION_LB_LAG)."""
+    """Lowest BIC among ARMA(p, q) whose residuals pass Ljung-Box(SELECTION_LB_LAG).
+
+    A candidate that fails to converge is recorded (converged=False) and skipped,
+    so one bad fit cannot stop the selection. Over-parameterised orders such as
+    ARMA(3,3) can fail on some machines because of near-cancelling AR and MA roots.
+    """
     rows = []
     for p in range(max_order + 1):
         for q in range(max_order + 1):
-            res = fit_arima(train, (p, 0, q))
+            try:
+                res = fit_arima(train, (p, 0, q))
+            except ModelFitError:
+                rows.append({"p": p, "q": q, "aic": np.nan, "bic": np.nan,
+                             "lb_pvalue": np.nan, "converged": False})
+                continue
             lb = acorr_ljungbox(res.resid, lags=[SELECTION_LB_LAG], model_df=p + q)
             rows.append({"p": p, "q": q, "aic": res.aic, "bic": res.bic,
-                         "lb_pvalue": lb["lb_pvalue"].iloc[0]})
-    tab = pd.DataFrame(rows).sort_values("bic").reset_index(drop=True)
-    tab["adequate"] = tab["lb_pvalue"] >= ADEQUACY_ALPHA
-    best = tab[tab["adequate"]].iloc[0] if tab["adequate"].any() else tab.iloc[0]
+                         "lb_pvalue": lb["lb_pvalue"].iloc[0], "converged": True})
+    tab = pd.DataFrame(rows).sort_values("bic", na_position="last").reset_index(drop=True)
+    tab["adequate"] = tab["converged"] & (tab["lb_pvalue"] >= ADEQUACY_ALPHA)
+    ok = tab[tab["converged"]]
+    if ok.empty:
+        raise ModelFitError("no ARMA candidate converged")
+    best = tab[tab["adequate"]].iloc[0] if tab["adequate"].any() else ok.iloc[0]
     return (int(best["p"]), 0, int(best["q"])), tab
 
 
 def select_garch_spec(train):
-    """Lowest BIC among GARCH_CANDIDATES."""
+    """Lowest BIC among GARCH_CANDIDATES; candidates that fail to converge are skipped."""
     rows = []
     for name, o, dist in GARCH_CANDIDATES:
-        res = fit_garch(train, o, dist)
-        rows.append({"model": name, "o": o, "dist": dist,
-                     "loglik": res.loglikelihood, "aic": res.aic, "bic": res.bic})
-    tab = pd.DataFrame(rows).sort_values("bic").reset_index(drop=True)
+        try:
+            res = fit_garch(train, o, dist)
+        except ModelFitError:
+            rows.append({"model": name, "o": o, "dist": dist, "loglik": np.nan,
+                         "aic": np.nan, "bic": np.nan, "converged": False})
+            continue
+        rows.append({"model": name, "o": o, "dist": dist, "loglik": res.loglikelihood,
+                     "aic": res.aic, "bic": res.bic, "converged": True})
+    tab = pd.DataFrame(rows).sort_values("bic", na_position="last").reset_index(drop=True)
+    if not tab["converged"].any():
+        raise ModelFitError("no GARCH candidate converged")
     return (int(tab.loc[0, "o"]), str(tab.loc[0, "dist"])), tab
 
 
