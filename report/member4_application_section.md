@@ -53,16 +53,20 @@ restricted historical evaluation period. The dashboard compares forecasting
 accuracy rather than simulating a trading strategy or guaranteeing future
 returns.
 
-## Insert application screenshots in the final report
+## Application screenshots
 
-Replace these notes with screenshots that you capture from the actual running
-application (see docs/member4_walkthrough.md). Update figure numbers to follow
-the group's existing figures.
+![Overview of the EUA Forecast Arena dashboard](figures/overview.png)
 
-- Figure [N]. Overview of EUA Forecast Arena and the two separate races.
-- Figure [N+1]. The one-step-ahead return race with scoreboards and realised returns.
-- Figure [N+2]. Conditional-variance race with GARCH and naive benchmarks.
-- Figure [N+3]. Updated scoreboards after changing the evaluation window and horizon.
+*Figure 1. Dashboard overview.*
 
-Review, adapt and integrate this draft into the group report; do not submit
-placeholder figure labels or sign contribution/AI declarations until reviewed.
+![Return forecast chart and scoreboard](figures/return_forecast.png)
+
+*Figure 2. Return forecast results.*
+
+![Volatility forecast chart and scoreboard](figures/volatility_forecast.png)
+
+*Figure 3. Volatility forecast results.*
+
+![Updated results after changing the evaluation window and forecast horizon](figures/window_horizon.png)
+
+*Figure 4. Results after changing the evaluation window and forecast horizon.*
