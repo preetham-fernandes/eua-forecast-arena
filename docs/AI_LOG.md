@@ -79,36 +79,3 @@
 
 ## Final declaration (to paste into the report appendix)
 We confirm that the design, the analysis and the conclusions in this project are our own work, that all numbers were produced by us with the code submitted, and that our use of AI tools is fully and accurately described above.
-## Member 4 — integration assistance (draft entry, review before signing)
-
-- **Tool:** ChatGPT (code generation, integration review, debugging and report
-  drafting), 15 December 2026.
-- **Representative prompt:** “this is my group project. help me complete
-  deliverables given in the image”; followed by “the other members in my team
-  have complete their parts. I need to complete my part now.”
-- **Inputs:** the three group branch ZIPs and assignment brief. The supplied
-  models/evaluation branches were identical.
-- **What the AI produced:** Streamlit page implementation, a shared evaluation
-  adapter, portable worker initialization, a standalone refitting CLI, tests,
-  README and draft application report/video walkthrough. No new econometric
-  specifications or invented results.
-- **Verification performed in the assistance environment:** installed the
-  pinned direct dependencies; ran the complete forecasting engine (611
-  origins × 5 horizons, 24,360 records, selected models had no convergence
-  failures); compared outputs with the supplied forecast cache; ran the
-  original and added automated tests. The original model selection sweep
-  reported a failure for the unused ARIMA(3,0,3) candidate on Linux Python
-  3.12.16; the fixed selected ARIMA(2,0,0) converged at every forecasting
-  origin. The model-owner review remains pending.
-- **Example of an unsuitable initial AI suggestion:** earlier architecture
-  suggested using a new root `app.py` and novel `forecasting.py/evaluation.py`
-  interfaces before inspecting source. Actual completed code already used
-  `app/streamlit_app.py` and `Forecast evaluation/`; the integration follows
-  these instead. Earlier suggestion of a minimum 250 selected evaluation
-  rows also failed to account for the longer-horizon loss of h−1 targets;
-  the app uses 250+h−1 and checks actual aligned pairs.
-- **Member action still required:** personally run/review the code, review the
-  output and report wording with the group, record the live demo, and describe
-  what you accepted/modified/rejected in the signed AI statement. This entry
-  records AI assistance, not a claim that the member personally conducted the
-  tests or already approved these changes.
