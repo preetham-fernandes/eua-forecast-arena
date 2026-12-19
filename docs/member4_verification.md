@@ -79,12 +79,4 @@ source; the cached forecasts were not regenerated or overwritten.
 The Windows dashboard was started with Streamlit and manually checked in a
 browser; the user confirmed it opened and the controls responded. Capture live
 screenshots of the Overview, Return Arena, Volatility Arena, and a changed
-horizon/window for insertion in the final group report. Number them to match the
-final report.
-
-## Remaining group review
-- Have the group review the fixed model selection behavior and updated manifest.
-- Confirm the current frozen input data and forecast cache are the agreed submission version.
-- Insert the manually captured application screenshots into the final group report.
-- Complete the jointly reviewed contribution and AI-use statements and record the video.
-- Review the integrated branch and agree the final files before submission.
+horizon/window for insertion in the final group report.
