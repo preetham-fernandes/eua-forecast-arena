@@ -153,7 +153,7 @@ def explorer(df, prices):
     st.caption("Explorer statistics are descriptive for the chosen display dates only; they never alter model specifications.")
     with st.expander("Data source and validation"):
         st.write(f"Missing processed cells: {df.isna().sum().sum()}; duplicate dates: {df.index.duplicated().sum()}.")
-        st.dataframe(pd.DataFrame([{"Series": "EUA yearly futures", "Source": "Investing.com", "Identifier": "Continuous CSV"}] +
+        st.dataframe(pd.DataFrame([{"Series": "EUA yearly futures", "Source": "Investing.com", "Identifier": "CFI2Zc1"}] +
             [{"Series": s.label, "Source": s.source, "Identifier": s.identifier} for s in cfg.REGRESSORS]), hide_index=True)
         st.write("The original raw CSV and dated regressor snapshot are loaded offline. Regressor prices may be carried forward for at most 7 calendar days; EUA target prices are never filled.")
     with st.expander("Inspect and download processed data"):

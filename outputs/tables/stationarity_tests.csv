@@ -1,7 +1,7 @@
 series,adf_statistic,p_value,selected_lags,n_obs_used,critical_value_5pct,regression,autolag,conclusion
-eua_ret,-16.394,0.0,5,1419,-2.864,c,AIC,reject unit root at 5%
-eua_ret_sq,-8.092,0.0,12,1412,-2.864,c,AIC,reject unit root at 5%
-brent_ret_lag1,-6.883,0.0,24,1400,-2.864,c,AIC,reject unit root at 5%
-vix_ret_lag1,-13.069,0.0,8,1416,-2.864,c,AIC,reject unit root at 5%
-ttf_ret_lag1,-18.022,0.0,3,1421,-2.864,c,AIC,reject unit root at 5%
-stoxx50_ret_lag1,-9.018,0.0,23,1401,-2.864,c,AIC,reject unit root at 5%
+eua_ret,-16.39364731789703,2.6792790569060875e-29,5,1419,-2.8635789736973725,c,AIC,reject unit root at 5%
+eua_ret_sq,-8.091596370609023,1.3735812103304583e-12,12,1412,-2.8635890925399354,c,AIC,reject unit root at 5%
+brent_ret_lag1,-6.883438421927432,1.41419593545597e-09,24,1400,-2.8636066747959186,c,AIC,reject unit root at 5%
+vix_ret_lag1,-13.068520529856167,1.9792088960588808e-24,8,1416,-2.86358329808087,c,AIC,reject unit root at 5%
+ttf_ret_lag1,-18.022171050247916,2.693047327387302e-30,3,1421,-2.8635761009296763,c,AIC,reject unit root at 5%
+stoxx50_ret_lag1,-9.018119435659754,5.874690585365342e-15,23,1401,-2.8636051980916997,c,AIC,reject unit root at 5%

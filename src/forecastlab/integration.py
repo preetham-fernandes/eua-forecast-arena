@@ -34,7 +34,7 @@ SOURCE_FILES = [
 
 def fingerprint(path: Path) -> str:
     content = path.read_bytes()
-    if path.name == "forecast_engine.py":
+    if path.suffix in {".py", ".json"}:
         content = content.replace(b"\r\n", b"\n")
     return hashlib.sha256(content).hexdigest()
 

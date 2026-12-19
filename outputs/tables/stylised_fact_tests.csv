@@ -1,9 +1,9 @@
 test,series,lags,statistic,p_value,conclusion
-Ljung-Box,eua_ret,5,21.5751,0.0006,reject H0 at 5%
-Ljung-Box,eua_ret,10,26.7804,0.0028,reject H0 at 5%
-Ljung-Box,eua_ret,20,45.5572,0.0009,reject H0 at 5%
-Ljung-Box,eua_ret_sq,5,145.2994,0.0,reject H0 at 5%
-Ljung-Box,eua_ret_sq,10,182.8731,0.0,reject H0 at 5%
-Ljung-Box,eua_ret_sq,20,208.3689,0.0,reject H0 at 5%
-ARCH-LM,eua_ret (demeaned),5,97.9369,0.0,reject H0 at 5%
-ARCH-LM,eua_ret (demeaned),10,106.4296,0.0,reject H0 at 5%
+Ljung-Box,eua_ret,5,21.575126404694913,0.000630466648656988,reject H0 at 5%
+Ljung-Box,eua_ret,10,26.78036493082657,0.002820955717599115,reject H0 at 5%
+Ljung-Box,eua_ret,20,45.55716320272912,0.0009267350391107541,reject H0 at 5%
+Ljung-Box,eua_ret_sq,5,145.2993641143696,1.335961601672983e-29,reject H0 at 5%
+Ljung-Box,eua_ret_sq,10,182.8731487295701,5.930260117111125e-34,reject H0 at 5%
+Ljung-Box,eua_ret_sq,20,208.36889971966167,2.4691455082218964e-33,reject H0 at 5%
+ARCH-LM,eua_ret (demeaned),5,97.93686442482846,1.4379781554744512e-19,reject H0 at 5%
+ARCH-LM,eua_ret (demeaned),10,106.42964475294306,2.794248652068139e-18,reject H0 at 5%
