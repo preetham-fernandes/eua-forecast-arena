@@ -104,7 +104,7 @@ loss ratios, DM results (including HAC long-run variance), loss differentials,
 and supplementary statistics to `outputs/reproduction/`.
 It also compares the fresh scoreboard to the distributed cache when available.
 The original teammates' outputs and raw data are not overwritten. Cache mode
-is explicitly evaluation-only and is **not** a substitute for the full refit.
+is explicitly evaluation-only and is not a substitute for the full refit.
 
 Expected default: 2,036 rows, 1,425 initial estimation rows, 611 evaluation
 observations, 611 aligned pairs at h=1, 607 at h=5 (if there are no failed fits).
@@ -160,13 +160,10 @@ python -m pytest tests/test_integration.py tests/test_app.py -q
 The integration tests verify schema, dates, actuals, horizons, positive variance,
 expected split, no duplicate keys, common-sample minimum, invalid windows,
 original scoreboards, CLI/app equivalence, a selected-origin refit and page
-navigation/controls with Streamlit AppTest. See `docs/member4_verification.md`
-for observed results and known limitations.
+navigation/controls with Streamlit AppTest.
 
 The Windows full suite passes after the model-selection sweep was hardened to skip
-non-converging candidates such as ARIMA(3,0,3). See `docs/member4_verification.md`
-for the Windows test result and full reproduction/cache comparison. Platform-specific
-optimizer differences may cause small forecast-value differences.
+non-converging candidates such as ARIMA(3,0,3). Platform-specific optimizer differences may cause small forecast-value differences.
 
 ## Repository layout
 
@@ -202,10 +199,3 @@ math and final model specifications are unchanged.
   care for nested models and multiple tests.
 - The raw data provider terms were not checked; verify institutional use.
 - The application evaluates historical forecasts, not future market performance.
-
-## Submission
-
-Add the jointly written final PDF report with signed contribution and AI-use
-appendices. Record the required live video walkthrough and submit it as directed
-by the brief. This repository provides the code/data and a Member 4 report draft;
-the group still needs to approve it, capture screenshots and sign its statements.
