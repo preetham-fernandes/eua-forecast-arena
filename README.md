@@ -160,12 +160,10 @@ python -m pytest tests/test_integration.py tests/test_app.py -q
 The integration tests verify schema, dates, actuals, horizons, positive variance,
 expected split, no duplicate keys, common-sample minimum, invalid windows,
 original scoreboards, CLI/app equivalence, a selected-origin refit and page
-navigation/controls with Streamlit AppTest. See `docs/member4_verification.md`
-for observed results and known limitations.
+navigation/controls with Streamlit AppTest.
 
 The Windows full suite passes after the model-selection sweep was hardened to skip
-non-converging candidates such as ARIMA(3,0,3). See `docs/member4_verification.md`
-for the Windows test result and full reproduction/cache comparison. Platform-specific
+non-converging candidates such as ARIMA(3,0,3). Platform-specific
 optimizer differences may cause small forecast-value differences.
 
 ## Repository layout
@@ -180,7 +178,7 @@ data/processed/                    Existing modelling dataset
 notebooks/                         EDA and model-selection notebooks
 tests/                             Original tests + integration and UI tests
 outputs/                           Teammates' diagnostic tables and figures
-docs/                              Conventions, decisions, AI log, Member 4 guide
+docs/                              Conventions, decisions, AI log
 report/                            Application section draft for group report
 .streamlit/config.toml              Dashboard theme and server settings
 requirements.txt                   Pinned direct dependencies
@@ -202,10 +200,3 @@ math and final model specifications are unchanged.
   care for nested models and multiple tests.
 - The raw data provider terms were not checked; verify institutional use.
 - The application evaluates historical forecasts, not future market performance.
-
-## Submission
-
-Add the jointly written final PDF report with signed contribution and AI-use
-appendices. Record the required live video walkthrough and submit it as directed
-by the brief. This repository provides the code/data and a Member 4 report draft;
-the group still needs to approve it, capture screenshots and sign its statements.
